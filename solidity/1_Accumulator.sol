@@ -4,7 +4,7 @@ pragma AbiHeader expire;
 contract Accumulator {
 
 	// State variable storing the sum of arguments that were passed to function 'add',
-	uint public sum = 0;
+	uint public sum;
 
 	constructor() {
 		// check that contract's public key is set
@@ -23,7 +23,7 @@ contract Accumulator {
 	}
 
 	// Function that adds its argument to the state variable.
-	function add(uint value) external checkOwnerAndAccept {
-		sum += value;
+	function add(uint delta) external checkOwnerAndAccept {
+		sum += delta;
 	}
 }
